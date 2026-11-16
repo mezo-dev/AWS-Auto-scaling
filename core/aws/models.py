@@ -1,3 +1,4 @@
+from datetime import datetime
 from uuid import uuid4
 
 from django.db import models
@@ -15,6 +16,7 @@ class Tasks(models.Model):
     status = models.CharField(
         max_length=10, choices=TaskStatus.choices, default=TaskStatus.PENDING
     )
+    created_at = models.DateTimeField(default=datetime.now)
 
     class Meta:
         db_table = "Tasks"
