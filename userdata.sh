@@ -1,0 +1,21 @@
+#!/bin/bash
+set -e
+
+GIT_REPO_URL="https://github.com/mezo-dev/AWS-Auto-scaling.git"
+
+# Replace {YOUR_PROJECT_MAIN_DIR_NAME} with your actual project directory name
+PROJECT_MAIN_DIR_NAME="aws_auto_scale/core"
+
+# Clone repository
+git clone "$GIT_REPO_URL" "/home/ubuntu/$PROJECT_MAIN_DIR_NAME"
+
+cd "/home/ubuntu/$PROJECT_MAIN_DIR_NAME"
+
+# Make all .sh files executable
+chmod +x scripts/*.sh
+
+# Execute scripts for OS dependencies, Python dependencies, Gunicorn, Nginx, and starting the application
+./scripts/instance_os_dependencies.sh
+./scripts/python_dependencies.sh
+./scripts/gunicorn.sh
+./scripts/start_app.sh
